@@ -1,11 +1,14 @@
+import { useState } from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import NewsCard from "@/components/NewsCard";
 import RankingSection from "@/components/RankingSection";
 import SeminarSection from "@/components/SeminarSection";
+import { NewsScrapingForm } from "@/components/NewsScrapingForm";
 
 const Index = () => {
-  const newsData = [
+  const [scrapedNews, setScrapedNews] = useState<any[]>([]);
+  const defaultNewsData = [
     {
       title: "ヒアルロン酸ががん進行を促すメカニズムの最新研究結果が発表",
       excerpt: "国際研究チームによる大規模な臨床研究により、ヒアルロン酸の新たな作用機序が明らかになりました。この発見は今後の治療方針に大きな影響を与える可能性があります。",
@@ -56,10 +59,21 @@ const Index = () => {
     }
   ];
 
+  const newsData = scrapedNews.length > 0 ? scrapedNews : defaultNewsData;
+
+  const handleNewsScraped = (articles: any[]) => {
+    setScrapedNews(articles);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <HeroSection />
+      
+      {/* News Scraping Form */}
+      <div className="container mx-auto px-4 py-8">
+        <NewsScrapingForm onNewsScraped={handleNewsScraped} />
+      </div>
       
       {/* Main Content */}
       <main className="container mx-auto px-4 py-12">
@@ -67,7 +81,9 @@ const Index = () => {
           {/* News Articles */}
           <div className="lg:col-span-2">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold">最新ニュース</h2>
+              <h2 className="text-2xl font-bold">
+                {scrapedNews.length > 0 ? 'jihiken.jp 最新ニュース' : '最新ニュース'}
+              </h2>
               <div className="flex gap-2">
                 <span className="px-3 py-1 bg-primary text-primary-foreground text-sm rounded-full cursor-pointer">すべて</span>
                 <span className="px-3 py-1 bg-muted text-muted-foreground text-sm rounded-full cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors">研究</span>
