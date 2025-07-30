@@ -15,19 +15,19 @@ const SeminarSection = () => {
       duration: "2日間",
       price: "早割 ¥25,000",
       originalPrice: "¥30,000",
-      imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=300&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/07/MVSP_jihiken.png",
       isFeatured: true
     },
     {
       id: 2,
-      title: "美容皮膚科 最新レーザー技術セミナー",
-      description: "最新のレーザー機器を実際に体験できるハンズオンセミナー。",
-      date: "2025年2月20日",
+      title: "業務改善で売上アップも！ 美容クリニックの運営課題1to1相談会",
+      description: "美容クリニックの経営者や管理者が直面する様々な運営課題を解決し、業務改善を通じて売上アップを実現するためのご相談窓口です！",
+      date: "平日10:00～19:00",
       location: "大阪メディカルセンター",
       participants: 80,
       duration: "6時間",
       price: "¥15,000",
-      imageUrl: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&h=300&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2024/09/event-71960.png",
       isFeatured: false
     },
     {

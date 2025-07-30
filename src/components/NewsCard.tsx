@@ -34,11 +34,7 @@ const NewsCard = ({
   const [following, setFollowing] = useState(isFollowing);
 
   const handleLike = () => {
-    if (liked) {
-      setLikes(likes - 1);
-    } else {
-      setLikes(likes + 1);
-    }
+    setLikes(liked ? likes - 1 : likes + 1);
     setLiked(!liked);
   };
 
@@ -47,81 +43,62 @@ const NewsCard = ({
   };
 
   return (
-    <Card className="group hover:shadow-[var(--shadow-hover)] transition-all duration-200 overflow-hidden">
-      <CardHeader className="p-0">
-        <div className="aspect-video overflow-hidden">
-          <img
-            src={imageUrl}
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-          />
-        </div>
-      </CardHeader>
-      
-      <CardContent className="p-6">
-        <div className="flex items-center gap-2 mb-3">
-          <Badge variant="secondary" className="text-xs">
-            {category}
-          </Badge>
+    <Card className="flex flex-row items-center gap-4 p-4 hover:shadow-[var(--shadow-hover)] transition-all duration-200">
+      {/* 内容区 */}
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1">
+          <Badge variant="secondary" className="text-xs">{category}</Badge>
           <span className="text-xs text-muted-foreground">{readTime}</span>
         </div>
-        
-        <h3 className="font-bold text-lg mb-3 line-clamp-2 group-hover:text-primary transition-colors">
+        <h3 className="font-bold text-base mb-1 line-clamp-2 group-hover:text-primary transition-colors">
           {title}
         </h3>
-        
-        <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-          {excerpt}
-        </p>
-        
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-medical-light flex items-center justify-center">
-              <User className="h-4 w-4 text-medical-gray" />
-            </div>
-            <span className="text-sm font-medium">{author}</span>
+        <p className="text-muted-foreground text-xs mb-2 line-clamp-2">{excerpt}</p>
+        <div className="flex items-center gap-2 mb-2">
+          <div className="w-6 h-6 rounded-full bg-medical-light flex items-center justify-center">
+            <User className="h-3 w-3 text-medical-gray" />
           </div>
-          
+          <span className="text-xs font-medium">{author}</span>
           <Button
             variant={following ? "default" : "outline"}
-            size="sm"
+            size="xs"
             onClick={handleFollow}
-            className="text-xs"
+            className="text-xs px-2 py-1"
           >
             {following ? "フォロー中" : "フォロー"}
           </Button>
         </div>
-      </CardContent>
-      
-      <CardFooter className="px-6 py-4 border-t">
-        <div className="flex items-center justify-between w-full">
-          <div className="flex items-center gap-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleLike}
-              className={`text-xs ${liked ? 'text-red-500' : 'text-muted-foreground'}`}
-            >
-              <Heart className={`h-4 w-4 mr-1 ${liked ? 'fill-current' : ''}`} />
-              {likes}
-            </Button>
-            
-            <Button variant="ghost" size="sm" className="text-xs text-muted-foreground">
-              <MessageCircle className="h-4 w-4 mr-1" />
-              {comments}
-            </Button>
-            
-            <div className="flex items-center text-xs text-muted-foreground">
-              <Eye className="h-4 w-4 mr-1" />
-              {views}
-            </div>
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={handleLike}
+            className={`text-xs px-1 ${liked ? 'text-red-500' : 'text-muted-foreground'}`}
+          >
+            <Heart className={`h-3 w-3 mr-1 ${liked ? 'fill-current' : ''}`} />
+            {likes}
+          </Button>
+          <Button variant="ghost" size="xs" className="text-xs px-1 text-muted-foreground">
+            <MessageCircle className="h-3 w-3 mr-1" />
+            {comments}
+          </Button>
+          <div className="flex items-center text-xs text-muted-foreground">
+            <Eye className="h-3 w-3 mr-1" />
+            {views}
           </div>
-          
-          <Button variant="ghost" size="sm" className="text-xs text-muted-foreground">
-            <Share2 className="h-4 w-4" />
+          <Button variant="ghost" size="xs" className="text-xs px-1 text-muted-foreground">
+            <Share2 className="h-3 w-3" />
           </Button>
         </div>
-      </CardFooter>
+      </div>
+      {/* 图片区 */}
+      <div className="w-32 h-20 rounded overflow-hidden flex-shrink-0">
+        <img
+          src={imageUrl}
+          alt={title}
+          className="w-full h-full object-cover"
+        />
+      </div>
     </Card>
   );
 };

@@ -24,8 +24,7 @@ const HeroSection = () => {
               </Button>
               <Button 
                 size="lg" 
-                variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-primary"
+                className="bg-white text-primary hover:bg-white/90 shadow-lg"
               >
                 セミナー情報を見る
               </Button>
@@ -35,7 +34,7 @@ const HeroSection = () => {
           <div className="relative">
             <div className="aspect-video rounded-lg overflow-hidden shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop"
+                src="https://jihiken.jp/wp-content/uploads/2025/06/a4cd96bbb2d2ff118cf6b8d843b3d431.png"
                 alt="医療現場"
                 className="w-full h-full object-cover"
               />

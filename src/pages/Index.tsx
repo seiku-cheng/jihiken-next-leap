@@ -5,6 +5,7 @@ import NewsCard from "@/components/NewsCard";
 import RankingSection from "@/components/RankingSection";
 import SeminarSection from "@/components/SeminarSection";
 import { NewsScrapingForm } from "@/components/NewsScrapingForm";
+import FeaturedComments from "@/components/FeaturedComments";
 
 const Index = () => {
   const [scrapedNews, setScrapedNews] = useState<any[]>([]);
@@ -18,7 +19,7 @@ const Index = () => {
       likes: 145,
       comments: 28,
       views: 3200,
-      imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/07/432c99a1370007afc67db2b0eb222a41.png",
       isFollowing: false
     },
     {
@@ -30,7 +31,7 @@ const Index = () => {
       likes: 98,
       comments: 15,
       views: 2100,
-      imageUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/07/d92a507621c9d3be376a6833b7a64432.png",
       isFollowing: true
     },
     {
@@ -42,7 +43,7 @@ const Index = () => {
       likes: 167,
       comments: 32,
       views: 2850,
-      imageUrl: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/07/9116e29cb159eb5022d2dc6fdc52b4b7.jpg",
       isFollowing: false
     },
     {
@@ -54,7 +55,7 @@ const Index = () => {
       likes: 134,
       comments: 19,
       views: 2400,
-      imageUrl: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/07/9116e29cb159eb5022d2dc6fdc52b4b7.jpg",
       isFollowing: true
     },
     {
@@ -66,7 +67,7 @@ const Index = () => {
       likes: 89,
       comments: 12,
       views: 1850,
-      imageUrl: "https://images.unsplash.com/photo-1551076805-e1869033e561?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/06/a4cd96bbb2d2ff118cf6b8d843b3d431.png",
       isFollowing: false
     },
     {
@@ -78,7 +79,7 @@ const Index = () => {
       likes: 203,
       comments: 45,
       views: 4200,
-      imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/06/4df03360540a71b4edc45cf6eaae222d.jpg",
       isFollowing: true
     },
     {
@@ -90,7 +91,7 @@ const Index = () => {
       likes: 156,
       comments: 23,
       views: 3100,
-      imageUrl: "https://images.unsplash.com/photo-1585435557343-3b092031d4c1?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/06/a4cd96bbb2d2ff118cf6b8d843b3d431.png",
       isFollowing: false
     },
     {
@@ -102,7 +103,7 @@ const Index = () => {
       likes: 78,
       comments: 8,
       views: 1650,
-      imageUrl: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/06/63030372ee8d35c778a0cab5a997d29e.jpg",
       isFollowing: true
     },
     {
@@ -114,7 +115,7 @@ const Index = () => {
       likes: 112,
       comments: 16,
       views: 2200,
-      imageUrl: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/06/63030372ee8d35c778a0cab5a997d29e.jpg",
       isFollowing: false
     },
     {
@@ -126,7 +127,7 @@ const Index = () => {
       likes: 189,
       comments: 34,
       views: 3500,
-      imageUrl: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&h=400&fit=crop",
+      imageUrl: "https://jihiken.jp/wp-content/uploads/2025/07/0f8a56cbc8190d5dee9d46375094ab8b.png",
       isFollowing: true
     }
   ];
@@ -141,12 +142,6 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <HeroSection />
-      
-      {/* News Scraping Form */}
-      <div className="container mx-auto px-4 py-8">
-        <NewsScrapingForm onNewsScraped={handleNewsScraped} />
-      </div>
-      
       {/* Main Content */}
       <main className="container mx-auto px-4 py-12">
         <div className="grid lg:grid-cols-3 gap-8">
@@ -164,11 +159,15 @@ const Index = () => {
               </div>
             </div>
             
-            <div className="space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {newsData.map((article, index) => (
                 <NewsCard key={index} {...article} />
               ))}
             </div>
+            <div className="mt-8">
+
+          <FeaturedComments />
+              </div>
           </div>
           
           {/* Sidebar */}
